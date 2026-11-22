@@ -1,0 +1,62 @@
+{
+  "n": 93,
+  "order": "reversed",
+  "source_sample": "outputs/prepro/twin2k_500/sample.json",
+  "source_sample_sha256": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+  "sample_file": "tmp-request-example/p0-tail/sample_p0_tail.json",
+  "sample_file_sha256": "af27b2f06a3a847a7a5dc8deda67854a8dcf385cf585d404bb4dbf0c0c6d824d",
+  "triplets": "outputs/evaluate/triplets.parquet",
+  "triplets_file_sha256": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+  "triplets_content_sha256": "5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433",
+  "first_10": [
+    "1743",
+    "1976",
+    "1244",
+    "1333",
+    "1190",
+    "803",
+    "1374",
+    "285",
+    "885",
+    "1767"
+  ],
+  "last_10": [
+    "2043",
+    "843",
+    "471",
+    "727",
+    "1075",
+    "1372",
+    "1076",
+    "1912",
+    "1318",
+    "915"
+  ],
+  "official_first_10": [
+    "915",
+    "1318",
+    "1912",
+    "1076",
+    "1372",
+    "1075",
+    "727",
+    "471",
+    "843",
+    "2043"
+  ],
+  "official_last_10": [
+    "1767",
+    "885",
+    "285",
+    "1374",
+    "803",
+    "1190",
+    "1333",
+    "1244",
+    "1976",
+    "1743"
+  ],
+  "shared_cache_storage": "gemini-3.8-flash__dual-path-P0",
+  "output_storage": "gemini-3.8-flash__dual-path-P0-tail",
+  "note": "Reuses the official locked 93 sample and official triplets; does not rewrite them. Subject order is reversed so a tail worker can share the P0 cache with the front worker."
+}

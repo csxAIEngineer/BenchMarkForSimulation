@@ -288,3 +288,76 @@ def _write_inputs(root: Path) -> None:
     outcomes = root / "outcomes" / "twin2k_500"
     outcomes.mkdir(parents=True)
     (outcomes / "outcomes.jsonl").write_text(json.dumps(outcome) + "\n", encoding="utf-8")
+
+
+def test_p0_oos100_arm_is_accepted_and_isolated_from_p0():
+    from popbench.simulate.run import _explicit_arm
+
+    assert _explicit_arm("dual-path-table-P0", None, False) == "dual-path-table-P0"
+    assert _explicit_arm("dual-path-table-P0-oos100", None, False) == "dual-path-table-P0-oos100"
+    assert _explicit_arm("dual-path-table-P0-oos1865", None, False) == "dual-path-table-P0-oos1865"
+
+
+def test_p0_oos1865_arm_is_accepted_and_isolated_from_p0_and_oos100():
+    from popbench.simulate.run import _explicit_arm
+
+    assert _explicit_arm("dual-path-table-P0", None, False) == "dual-path-table-P0"
+    assert _explicit_arm("dual-path-table-P0-oos100", None, False) == "dual-path-table-P0-oos100"
+    assert _explicit_arm("dual-path-table-P0-oos1865", None, False) == "dual-path-table-P0-oos1865"
+
+
+
+
+def test_p0_oos1865_tail_arm_is_accepted_and_shares_cache_storage():
+    from popbench.simulate.run import _explicit_arm, _response_storage
+
+    assert _explicit_arm("dual-path-table-P0-oos1865-tail", None, False) == "dual-path-table-P0-oos1865-tail"
+    assert _response_storage({}, "deepseek-flash__dual-path-P0-oos1865") == "deepseek-flash__dual-path-P0-oos1865"
+    assert (
+        _response_storage(
+            {"output_storage": "deepseek-flash__dual-path-P0-oos1865-tail"},
+            "deepseek-flash__dual-path-P0-oos1865",
+        )
+        == "deepseek-flash__dual-path-P0-oos1865-tail"
+    )
+
+
+
+def test_p0_in_sample_tail_arm_is_accepted_and_shares_p0_cache_storage():
+    from popbench.simulate.run import _explicit_arm, _response_storage
+
+    assert _explicit_arm("dual-path-table-P0-tail", None, False) == "dual-path-table-P0-tail"
+    assert _response_storage({}, "gemini-3.8-flash__dual-path-P0") == "gemini-3.8-flash__dual-path-P0"
+    assert (
+        _response_storage(
+            {"output_storage": "gemini-3.8-flash__dual-path-P0-tail"},
+            "gemini-3.8-flash__dual-path-P0",
+        )
+        == "gemini-3.8-flash__dual-path-P0-tail"
+    )
+
+
+def test_p0_oos1965_front_and_tail_arms_are_accepted_and_share_cache_storage():
+    from popbench.simulate.run import _explicit_arm, _response_storage
+
+    assert _explicit_arm("dual-path-table-P0-oos1965", None, False) == "dual-path-table-P0-oos1965"
+    assert _explicit_arm("dual-path-table-P0-oos1965-tail", None, False) == "dual-path-table-P0-oos1965-tail"
+    assert _response_storage({}, "gemini-3.8-flash__dual-path-P0-oos1965") == "gemini-3.8-flash__dual-path-P0-oos1965"
+    assert (
+        _response_storage(
+            {"output_storage": "gemini-3.8-flash__dual-path-P0-oos1965-tail"},
+            "gemini-3.8-flash__dual-path-P0-oos1965",
+        )
+        == "gemini-3.8-flash__dual-path-P0-oos1965-tail"
+    )
+
+def test_sample_file_overrides_default_sample(tmp_path: Path):
+    from popbench.simulate.run import _subject_order
+
+    cards = {"1": {}, "2": {}, "3": {}}
+    default = tmp_path / "sample.json"
+    default.write_text(json.dumps({"subject_ids": ["1", "2"]}), encoding="utf-8")
+    custom = tmp_path / "custom.json"
+    custom.write_text(json.dumps({"subject_ids": ["3", "1"]}), encoding="utf-8")
+    assert _subject_order(default, cards, use_sample=True) == ["1", "2"]
+    assert _subject_order(custom, cards, use_sample=True) == ["3", "1"]

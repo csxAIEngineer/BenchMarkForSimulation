@@ -1,0 +1,18 @@
+{
+  "cards_dir": "outputs/prepro",
+  "outcomes_dir": "data/prepro/outcomes",
+  "output_dir": "outputs/simulate",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "use_sample": true,
+  "sample_file": "tmp-request-example/p0-oos100/sample_p0_oos100.json",
+  "temperature": 0,
+  "timeout": 300,
+  "attempts": 3,
+  "limit_subjects": null,
+  "arm": "dual-path-table-P0-oos100",
+  "questions_per_request": "all",
+  "triplets": "tmp-request-example/p0-oos100/triplets_p0_oos100.parquet",
+  "triplet_sha256": "dc27d134abcdcec2c631c5c21860d5156c1797adbed7c3a5ecf3f941274d616a"
+}

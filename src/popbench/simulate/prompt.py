@@ -50,13 +50,19 @@ def build_messages(
     questions: Sequence[tuple[str, str]],
     *,
     system: str | None = None,
+    skill_text: str | None = None,
 ) -> list[dict[str, str]]:
     """One chat request: the card, then each question id and its stimulus."""
     if not card_text.strip():
         raise ValueError("persona card text is empty")
     if not questions:
         raise ValueError("a simulation request needs at least one question")
-    lines = ["## Persona", card_text.rstrip(), "", "## Questions"]
+    lines = ["## Persona", card_text.rstrip(), ""]
+    if skill_text is not None:
+        if not skill_text.strip():
+            raise ValueError("skill text is empty")
+        lines.extend(["## Skill", skill_text.rstrip(), ""])
+    lines.append("## Questions")
     seen: set[str] = set()
     for question_id, prompt in questions:
         if not question_id or question_id in seen:

@@ -1,0 +1,57 @@
+{
+  "generated_at": "2026-11-20 13:05:46 CST",
+  "oos_responses": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos100/twin2k_500/responses.jsonl",
+  "oos_responses_sha256": "4a3d273e2f9720af09423cf83b8c2a0215a738df8e22476267bd7aeceafb1709",
+  "oos_manifest": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos100/twin2k_500/manifest.json",
+  "oos_manifest_sha256": "8b3a817452f14572780f0b689c512fa18cfe9b76f373385affa15ceb61b931ce",
+  "oos_triplets_meta": {
+    "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos100/triplets_p0_oos100.parquet",
+    "file_sha256": "266048a1f02cbe5e6a2cf6a4dd698471ff1fd36119f38bd8367f8d35f636fd16",
+    "expected_file_sha256": "266048a1f02cbe5e6a2cf6a4dd698471ff1fd36119f38bd8367f8d35f636fd16",
+    "file_sha256_match": true,
+    "content_sha256": "dc27d134abcdcec2c631c5c21860d5156c1797adbed7c3a5ecf3f941274d616a",
+    "expected_content_sha256": "dc27d134abcdcec2c631c5c21860d5156c1797adbed7c3a5ecf3f941274d616a",
+    "content_sha256_match": true,
+    "n_rows": 4000,
+    "n_subjects": 100,
+    "n_products": 40,
+    "n_free": 380
+  },
+  "oos_sample": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos100/sample_p0_oos100.json",
+  "output_dir": "/tmp/dual-path-P0-oos100-reports",
+  "did_not_overwrite": [
+    "/tmp/dual-path-P0-reports",
+    "/tmp/dual-path-reports",
+    "/tmp/dual-path-T0-reports",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/evaluate/triplets.parquet",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/prepro/twin2k_500/sample.json",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0/twin2k_500/responses.jsonl"
+  ],
+  "protected_sha256_after": {
+    "insample_p0_responses": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+    "insample_p0_manifest": "b49ad90505fb91418e65b7a78fccf813fc26ca22cd4182dd85b43dc5a53a2062",
+    "official_triplets": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+    "official_sample": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+    "m0_responses": "2b951cd6fdf786fa3cb5d71a9be653d09e7dc390b1e2d6574c577e57b8621a5a",
+    "t0_responses": "5fd15fa54f9ded267147280e384a1d3a4a6e45faa9924bdfb07ab7b0d9e48f1b",
+    "insample_p0_results": "e2c4829501d9c50dabc71bc2eee393d7ce8d9bbc7d745faefa824ca136380d75",
+    "insample_p0_params": "2dbd7395491f789d5dfe9984bd8e97c2f88eb47200be0ca7ccb255285a72ba5e",
+    "insample_p0_summary": "df469b9a1a50018b29bf15417a05727d7c04bcf5b937c233f84587c36f71d914"
+  },
+  "estimators": "identical to official M0 helpers imported from dual_path_m0_stats.py; T0 driver functions reused for arm_core/agreement; in-sample P0 official numbers read from /tmp/dual-path-P0-reports/dual_path_p0_results.json, not recomputed",
+  "oos_note": "π estimated on the locked 93 using M0 N,P and human answers; this run tests the frozen table on 100 of the 1965 held-out people, seed 42; the remaining 1865 were not used",
+  "manifest": {
+    "arm": "dual-path-table-P0-oos100",
+    "dataset": "twin2k_500",
+    "model": "deepseek-flash",
+    "n_questions": 4000,
+    "n_subjects": 100,
+    "provider": "cr",
+    "questions_per_request": "all",
+    "reasoning_effort": "default-omitted",
+    "responses": "responses.jsonl",
+    "skill_version": "P0",
+    "temperature": 0.0
+  },
+  "script_sha256": "46bdb8cd780ddbaecc53d9e4b91b2ad7b193e3ef4cbeb3deb3f7ad988f731882"
+}

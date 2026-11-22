@@ -1,0 +1,5 @@
+subject_id,question_id,tier,price,buy,table_agree,table_choice,table_prob,price_skipped,need_intensity,price_intensity,product_id
+897,QID9_9,0,0.00,1,,,,false,1,,"Purina Dog Chow Complete, Dry Dog Food for Adult Dogs High Protein, Real Chicken, 44 lb Bag"
+897,QID9_27,0,0.00,0,,,,false,3,,"Duracell Coppertop AA Battery, Long Lasting Double A Batteries, 16 Pack"
+897,QID9_33,0,0.00,0,,,,false,1,,"Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & Pacific Cooler Juice Box Pouches, 30 ct Box, 6 fl oz Pouches"
+897,QID9_34,0,0.00,0,,,,false,0,,Purina Fancy Feast Chicken Feast Classic Grain Free Wet Cat Food Pate - 3 oz. Can

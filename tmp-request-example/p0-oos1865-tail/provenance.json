@@ -1,0 +1,35 @@
+{
+  "n": 1865,
+  "order": "reversed",
+  "source_sample_sha256": "27d1c32421082f23c69e7e1ee3facbaad6d3240bc081e1091ab264a863c9ec08",
+  "triplets": "tmp-request-example/p0-oos1865/triplets_p0_oos1865.parquet",
+  "triplets_file_sha256": "18c3cc5b07e74befe9b0be4c0462749c4d77d95307f2680ae2901f2507310a0a",
+  "triplets_content_sha256": "9d69db24f0fa85ca3266a75d4fc459a42c537c7578d7fe2adc815dbe0a360c6b",
+  "first_10": [
+    "2058",
+    "2057",
+    "2056",
+    "2053",
+    "2051",
+    "2050",
+    "2049",
+    "2048",
+    "2047",
+    "2046"
+  ],
+  "last_10": [
+    "10",
+    "9",
+    "8",
+    "7",
+    "6",
+    "5",
+    "4",
+    "3",
+    "2",
+    "1"
+  ],
+  "shared_cache_storage": "deepseek-flash__dual-path-P0-oos1865",
+  "output_storage": "deepseek-flash__dual-path-P0-oos1865-tail",
+  "note": "Reuses the official leftover 1865 triplets; does not rewrite them."
+}

@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-11-20 11:36:25 CST",
+  "p0_responses": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0/twin2k_500/responses.jsonl",
+  "p0_responses_sha256": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+  "p0_manifest": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0/twin2k_500/manifest.json",
+  "p0_manifest_sha256": "b49ad90505fb91418e65b7a78fccf813fc26ca22cd4182dd85b43dc5a53a2062",
+  "t0_responses_sha256": "5fd15fa54f9ded267147280e384a1d3a4a6e45faa9924bdfb07ab7b0d9e48f1b",
+  "m0_responses_sha256": "2b951cd6fdf786fa3cb5d71a9be653d09e7dc390b1e2d6574c577e57b8621a5a",
+  "default_responses_sha256": "abbfbd0066b3ee39ad969402b1d93868f726a670cc6c27098636f4837d2b0bcc",
+  "triplets_meta": {
+    "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/evaluate/triplets.parquet",
+    "file_sha256": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+    "expected_sha256": "5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433",
+    "sha256_match": false,
+    "n_rows": 3720,
+    "n_subjects": 93,
+    "n_products": 40,
+    "n_free": 341
+  },
+  "output_dir": "/tmp/dual-path-P0-reports",
+  "did_not_overwrite": [
+    "/tmp/dual-path-reports",
+    "/tmp/dual-path-T0-reports"
+  ],
+  "estimators": "identical to official M0 helpers imported from dual_path_m0_stats.py; T0 driver functions reused for arm_core/agreement",
+  "in_sample_note": "π estimated on the locked 93 using M0 N,P and human answers; 1965 people held out",
+  "manifest": {
+    "arm": "dual-path-table-P0",
+    "dataset": "twin2k_500",
+    "model": "deepseek-flash",
+    "n_questions": 3720,
+    "n_subjects": 93,
+    "provider": "cr",
+    "questions_per_request": "all",
+    "reasoning_effort": "default-omitted",
+    "responses": "responses.jsonl",
+    "skill_version": "P0",
+    "temperature": 0.0
+  },
+  "p0_script_sha256": "53c3db6e5a48f312b8b40cc28804dcaf38a2fd52ed65726ff58382336d86bf47"
+}

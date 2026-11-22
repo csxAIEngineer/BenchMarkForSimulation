@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import sys
 import time
 from collections import defaultdict
 from collections.abc import Callable, Mapping, Sequence
@@ -18,6 +20,24 @@ from typing import Any
 from popbench.evaluate.options import NO_OPTION, YES_OPTION, code_purchase, match_option
 from popbench.evaluate.stimulus import parse_stimulus
 from popbench.simulate.prompt import build_messages, question_prompt
+from popbench.simulate.dual_path import (
+    DUAL_PATH_PROB_SYSTEM,
+    DUAL_PATH_SYSTEM,
+    DUAL_PATH_TABLE_SYSTEM,
+    SKILL_M0,
+    SKILL_T0,
+    SKILL_T1,
+    SKILL_T2,
+    SKILL_P0,
+    SKILL_VERSION,
+    SKILL_VERSION_T0,
+    SKILL_VERSION_T1,
+    SKILL_VERSION_T2,
+    SKILL_VERSION_P0,
+    prompt_with_probability_draw,
+    annotate_dual_path,
+    parse_labeled_blocks,
+)
 from popbench.simulate.need_dose import DOSE_SENTENCES, annotate_need_dose, assert_dose_lengths, inject_dose
 from popbench.simulate.need_inject import annotate_need_inject, inject_need, need_state
 from popbench.simulate.three_option import (
@@ -56,6 +76,21 @@ def run_simulation(
     three_option = arm == "three-option"
     need_inject = arm == "need-inject"
     need_dose = arm == "need-dose"
+    dual_path = arm == "dual-path"
+    table_arms = {
+        "dual-path-table": (SKILL_T0, SKILL_VERSION_T0, "T0"),
+        "dual-path-table-T1": (SKILL_T1, SKILL_VERSION_T1, "T1"),
+        "dual-path-table-T2": (SKILL_T2, SKILL_VERSION_T2, "T2"),
+        "dual-path-table-P0": (SKILL_P0, SKILL_VERSION_P0, "P0"),
+        "dual-path-table-P0-oos100": (SKILL_P0, SKILL_VERSION_P0, "P0-oos100"),
+        "dual-path-table-P0-oos1865": (SKILL_P0, SKILL_VERSION_P0, "P0-oos1865"),
+        "dual-path-table-P0-oos1865-tail": (SKILL_P0, SKILL_VERSION_P0, "P0-oos1865"),
+        "dual-path-table-P0-tail": (SKILL_P0, SKILL_VERSION_P0, "P0"),
+        "dual-path-table-P0-oos1965": (SKILL_P0, SKILL_VERSION_P0, "P0-oos1965"),
+        "dual-path-table-P0-oos1965-tail": (SKILL_P0, SKILL_VERSION_P0, "P0-oos1965"),
+    }
+    dual_path_table = arm in table_arms
+    table_skill, table_version, table_tag = table_arms.get(arm, (None, None, None))
     dose_arm = _dose_arm(config.get("need_arm")) if need_dose else None
     if need_dose:
         assert_dose_lengths()
@@ -80,7 +115,11 @@ def run_simulation(
     for dataset in datasets:
         cards = _index_cards(cards_dir / dataset / "cards.jsonl")
         outcomes = _index_outcomes(outcomes_dir / dataset / "outcomes.jsonl")
-        order = _subject_order(cards_dir / dataset / "sample.json", cards, use_sample=use_sample)
+        if config.get("sample_file"):
+            sample_path = _path(root, str(config["sample_file"]))
+        else:
+            sample_path = cards_dir / dataset / "sample.json"
+        order = _subject_order(sample_path, cards, use_sample=use_sample)
         if limit is not None:
             order = order[:limit]
         rows: list[dict[str, object]] = []
@@ -92,6 +131,10 @@ def run_simulation(
             storage = f"{model}__budget"
         elif need_dose:
             storage = f"{model}__need-dose"
+        elif dual_path_table:
+            storage = f"{model}__dual-path-{table_tag}"
+        elif dual_path:
+            storage = f"{model}__dual-path"
         else:
             storage = _storage_name(model, reasoning_effort, single_question=single_question)
         dose_subdir = dose_arm if need_dose and dose_arm != "BUD" else None
@@ -99,7 +142,7 @@ def run_simulation(
         if dose_subdir is not None:
             cache_dir = output_dir / "cache" / storage / dose_subdir / dataset
         product_max = _product_maxima(outcomes, order) if three_option else {}
-        triplet_index = _triplet_index(root, config) if need_inject or need_dose else {}
+        triplet_index = _triplet_index(root, config) if need_inject or need_dose or dual_path or dual_path_table else {}
         request_rows: list[dict[str, object]] = []
         for subject_id in order:
             if subject_id not in outcomes:
@@ -161,6 +204,31 @@ def run_simulation(
                     )
                 )
                 continue
+            if dual_path or dual_path_table:
+                rows.extend(
+                    _run_dual_path_batch(
+                        client,
+                        cache_dir,
+                        card_text=str(cards[subject_id]["text"]),
+                        questions=questions,
+                        dataset=dataset,
+                        model=model,
+                        subject_id=subject_id,
+                        temperature=temperature,
+                        timeout=timeout,
+                        attempts=attempts,
+                        sleep=sleep,
+                        triplets=triplet_index,
+                        skill_text=table_skill if dual_path_table else SKILL_M0,
+                        system=(
+                            DUAL_PATH_PROB_SYSTEM
+                            if table_version == SKILL_VERSION_P0
+                            else DUAL_PATH_TABLE_SYSTEM if dual_path_table else DUAL_PATH_SYSTEM
+                        ),
+                        skill_version=table_version if dual_path_table else SKILL_VERSION,
+                    )
+                )
+                continue
             if single_question:
                 subject_rows, subject_requests = _run_single_questions(
                     client,
@@ -219,9 +287,10 @@ def run_simulation(
                     reasoning_effort=reasoning_effort,
                 )
             rows.extend(subject_rows)
-        target = output_dir / storage / dataset / "responses.jsonl"
+        response_storage = _response_storage(config, storage)
+        target = output_dir / response_storage / dataset / "responses.jsonl"
         if dose_subdir is not None:
-            target = output_dir / storage / dataset / dose_subdir / "responses.jsonl"
+            target = output_dir / response_storage / dataset / dose_subdir / "responses.jsonl"
         _write_jsonl(target, rows)
         manifest = {
             "dataset": dataset,
@@ -238,6 +307,12 @@ def run_simulation(
             manifest["arm"] = dose_arm
             manifest["need_arm"] = dose_arm
             manifest["sentence"] = DOSE_SENTENCES[dose_arm]
+        elif dual_path_table:
+            manifest["arm"] = arm
+            manifest["skill_version"] = table_version
+        elif dual_path:
+            manifest["arm"] = "dual-path"
+            manifest["skill_version"] = SKILL_VERSION
         elif arm is not None:
             manifest["arm"] = arm
         _write_json(target.parent / "manifest.json", manifest)
@@ -256,12 +331,20 @@ def _reasoning_effort(value: object) -> str | None:
     raise ValueError("reasoning_effort must be a non-empty string or null")
 
 
+def _response_storage(config: Mapping[str, object], storage: str) -> str:
+    """Write responses to an isolated directory while keeping the shared cache storage."""
+    override = config.get("output_storage")
+    if override:
+        return str(override)
+    return storage
+
+
 def _explicit_arm(value: object, reasoning_effort: str | None, single_question: bool) -> str | None:
     """Named batched arms copy the default sampling settings and use their own directory."""
     if value is None:
         return None
-    if value not in {"three-option", "need-inject", "need-dose"}:
-        raise ValueError("arm must be three-option, need-inject, need-dose, or omitted")
+    if value not in {"three-option", "need-inject", "need-dose", "dual-path", "dual-path-table", "dual-path-table-T1", "dual-path-table-T2", "dual-path-table-P0", "dual-path-table-P0-oos100", "dual-path-table-P0-oos1865", "dual-path-table-P0-oos1865-tail", "dual-path-table-P0-tail", "dual-path-table-P0-oos1965", "dual-path-table-P0-oos1965-tail"}:
+        raise ValueError("arm must be three-option, need-inject, need-dose, dual-path, dual-path-table, dual-path-table-T1, dual-path-table-T2, dual-path-table-P0, dual-path-table-P0-oos100, dual-path-table-P0-oos1865, dual-path-table-P0-oos1865-tail, dual-path-table-P0-tail, dual-path-table-P0-oos1965, dual-path-table-P0-oos1965-tail, or omitted")
     if reasoning_effort is not None:
         raise ValueError(f"{value} copies the default run and must omit reasoning_effort")
     if single_question:
@@ -335,13 +418,20 @@ def _run_need_inject_batch(
             reasoning_effort=None,
         )
         from_cache = False
+    question_ids = [question_id for question_id, _stem, _item in questions]
     subject_rows = _rows(
         dataset=dataset,
         model=model,
         subject_id=subject_id,
-        question_ids=[question_id for question_id, _stem, _item in questions],
+        question_ids=question_ids,
         raw=raw,
     )
+    if any(row["parse_error"] is not None for row in subject_rows):
+        blocks = parse_labeled_blocks(raw, question_ids)
+        for row in subject_rows:
+            if row["parse_error"] is not None and row["question_id"] in blocks:
+                row["answer"] = blocks[str(row["question_id"])]
+                row["parse_error"] = None
     if not from_cache and all(row["parse_error"] is None for row in subject_rows):
         _write_cache(
             cache_dir,
@@ -417,6 +507,82 @@ def _run_need_dose_batch(
             need_arm=need_arm,
         )
     return annotate_need_dose(subject_rows, items_by_question, triplets, need_arm=need_arm, full_raw=raw)
+
+
+
+def _run_dual_path_batch(
+    client: Any,
+    cache_dir: Path,
+    *,
+    card_text: str,
+    questions: Sequence[tuple[str, str, Mapping[str, object]]],
+    dataset: str,
+    model: str,
+    subject_id: str,
+    temperature: float | None,
+    timeout: float,
+    attempts: int,
+    sleep: Callable[[float], None],
+    triplets: Mapping[tuple[str, str], Mapping[str, object]],
+    skill_text: str = SKILL_M0,
+    system: str = DUAL_PATH_SYSTEM,
+    skill_version: str = SKILL_VERSION,
+) -> list[dict[str, object]]:
+    """One persona, a dual-path skill, and all 40 pricing questions in one request."""
+    prompts = []
+    items_by_question: dict[str, Mapping[str, object]] = {}
+    for question_id, stem, item in questions:
+        if (subject_id, question_id) not in triplets:
+            raise ValueError(f"{subject_id} {question_id} is not in the locked triplets")
+        if skill_version == SKILL_VERSION_P0:
+            stem = prompt_with_probability_draw(stem, subject_id, question_id)
+        prompts.append((question_id, stem))
+        items_by_question[question_id] = item
+    messages = build_messages(card_text, prompts, system=system, skill_text=skill_text)
+    raw, from_cache = _cached_or_none(
+        cache_dir,
+        messages,
+        model=model,
+        temperature=temperature,
+        reasoning_effort=None,
+        dual_path_arm=skill_version,
+    )
+    if raw is None:
+        raw, _reasoning = _complete(
+            client,
+            messages,
+            model=model,
+            temperature=temperature,
+            timeout=timeout,
+            attempts=attempts,
+            sleep=sleep,
+            reasoning_effort=None,
+        )
+        from_cache = False
+    subject_rows = _rows(
+        dataset=dataset,
+        model=model,
+        subject_id=subject_id,
+        question_ids=[question_id for question_id, _stem, _item in questions],
+        raw=raw,
+    )
+    if not from_cache and all(row["parse_error"] is None for row in subject_rows):
+        _write_cache(
+            cache_dir,
+            messages,
+            model=model,
+            temperature=temperature,
+            content=raw,
+            reasoning_effort=None,
+            dual_path_arm=skill_version,
+        )
+    return annotate_dual_path(
+        subject_rows,
+        items_by_question,
+        triplets,
+        full_raw=raw,
+        skill_version=skill_version,
+    )
 
 
 def _product_maxima(
@@ -538,6 +704,7 @@ def _cache_key(
     subject_id: str | None = None,
     question_id: str | None = None,
     need_arm: str | None = None,
+    dual_path_arm: str | None = None,
 ) -> str:
     payload: dict[str, object] = {"messages": messages, "model": model, "temperature": temperature}
     # Omitted effort stays out of the hash so existing batched cache files still match.
@@ -549,6 +716,8 @@ def _cache_key(
         payload["question_id"] = question_id
     if need_arm is not None:
         payload["need_arm"] = need_arm
+    if dual_path_arm is not None:
+        payload["dual_path_arm"] = dual_path_arm
     material = json.dumps(payload, ensure_ascii=False, sort_keys=True)
     return hashlib.sha256(material.encode("utf-8")).hexdigest()
 
@@ -561,8 +730,9 @@ def _cached_or_none(
     temperature: float | None,
     reasoning_effort: str | None = None,
     need_arm: str | None = None,
+    dual_path_arm: str | None = None,
 ) -> tuple[str | None, bool]:
-    path = cache_dir / f"{_cache_key(messages, model=model, temperature=temperature, reasoning_effort=reasoning_effort, need_arm=need_arm)}.json"
+    path = cache_dir / f"{_cache_key(messages, model=model, temperature=temperature, reasoning_effort=reasoning_effort, need_arm=need_arm, dual_path_arm=dual_path_arm)}.json"
     if not path.is_file():
         return None, False
     cached = json.loads(path.read_text(encoding="utf-8"))
@@ -580,10 +750,19 @@ def _write_cache(
     content: str,
     reasoning_effort: str | None = None,
     need_arm: str | None = None,
+    dual_path_arm: str | None = None,
 ) -> None:
-    path = cache_dir / f"{_cache_key(messages, model=model, temperature=temperature, reasoning_effort=reasoning_effort, need_arm=need_arm)}.json"
+    path = cache_dir / f"{_cache_key(messages, model=model, temperature=temperature, reasoning_effort=reasoning_effort, need_arm=need_arm, dual_path_arm=dual_path_arm)}.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({"content": content}, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+_last_complete_at = 0.0
+
+
+def _is_rate_limited(exc: BaseException) -> bool:
+    message = str(exc).lower()
+    return "429" in message or "rate_limit" in message or "rpm exceeded" in message or "tpm exceeded" in message
 
 
 def _complete(
@@ -597,18 +776,34 @@ def _complete(
     sleep: Callable[[float], None],
     reasoning_effort: str | None = None,
 ) -> tuple[str, str]:
+    global _last_complete_at
+    min_interval = float(os.environ.get("SIMULATE_MIN_INTERVAL_SEC") or 0)
     last: Exception | None = None
-    for index in range(attempts):
+    rate_limit_budget = 8
+    for index in range(max(attempts, rate_limit_budget)):
+        if min_interval > 0 and _last_complete_at > 0:
+            wait = min_interval - (time.monotonic() - _last_complete_at)
+            if wait > 0:
+                sleep(wait)
         try:
             kwargs: dict[str, object] = {"model": model, "temperature": temperature, "timeout": timeout}
             if reasoning_effort is not None:
                 kwargs["reasoning_effort"] = reasoning_effort
             result = client.chat(messages, **kwargs)
             reasoning = getattr(result, "reasoning_content", "") or ""
+            _last_complete_at = time.monotonic()
             return str(result.content or ""), str(reasoning)
         except CRError as exc:
             last = exc
-            if "网络错误" not in str(exc) or index + 1 == attempts:
+            if _is_rate_limited(exc):
+                _last_complete_at = time.monotonic()
+                if index + 1 >= rate_limit_budget:
+                    raise
+                delay = min(60 * (2**index), 180)
+                print(f"rate limited, retrying in {delay:.0f}s", file=sys.stderr)
+                sleep(delay)
+                continue
+            if "网络错误" not in str(exc) or index + 1 >= attempts:
                 raise
             sleep(0.2 * (2**index))
     assert last is not None

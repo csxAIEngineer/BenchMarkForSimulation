@@ -1,0 +1,19 @@
+{
+  "cards_dir": "outputs/prepro",
+  "outcomes_dir": "data/prepro/outcomes",
+  "output_dir": "outputs/simulate",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "use_sample": true,
+  "sample_file": "tmp-request-example/p0-oos1865-tail/sample_p0_oos1865_tail.json",
+  "temperature": 0,
+  "timeout": 300,
+  "attempts": 3,
+  "limit_subjects": null,
+  "arm": "dual-path-table-P0-oos1865-tail",
+  "output_storage": "deepseek-flash__dual-path-P0-oos1865-tail",
+  "questions_per_request": "all",
+  "triplets": "tmp-request-example/p0-oos1865/triplets_p0_oos1865.parquet",
+  "triplet_sha256": "9d69db24f0fa85ca3266a75d4fc459a42c537c7578d7fe2adc815dbe0a360c6b"
+}

@@ -10,7 +10,9 @@ and are not committed. Requires ``CR_API_KEY`` in the environment or ``.env``.
 
 from __future__ import annotations
 
+import fcntl
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -20,6 +22,52 @@ sys.path.insert(0, str(ROOT))
 
 from cr_api import CRError  # noqa: E402
 from popbench.simulate.run import run_simulation  # noqa: E402
+
+
+
+def _acquire_dual_path_lock(config: dict) -> object | None:
+    """Keep a second process from running the same dual-path model at once."""
+    arm = str(config.get("arm") or "")
+    if arm not in {"dual-path", "dual-path-table", "dual-path-table-T1", "dual-path-table-T2", "dual-path-table-P0", "dual-path-table-P0-oos100", "dual-path-table-P0-oos1865", "dual-path-table-P0-oos1865-tail", "dual-path-table-P0-tail", "dual-path-table-P0-oos1965", "dual-path-table-P0-oos1965-tail"}:
+        return None
+    model = str(config.get("model") or "")
+    if not model:
+        return None
+    if arm == "dual-path-table-P0-oos1965-tail":
+        lock_dir = ROOT / "outputs/simulate/dual-path-P0-oos1965-tail-logs"
+    elif arm == "dual-path-table-P0-oos1965":
+        lock_dir = ROOT / "outputs/simulate/dual-path-P0-oos1965-logs"
+    elif arm == "dual-path-table-P0-oos1865-tail":
+        lock_dir = ROOT / "outputs/simulate/dual-path-P0-oos1865-tail-logs"
+    elif arm == "dual-path-table-P0-tail":
+        lock_dir = ROOT / "outputs/simulate/dual-path-P0-tail-logs"
+    elif arm == "dual-path-table-P0-oos1865":
+        lock_dir = ROOT / "outputs/simulate/dual-path-P0-oos1865-logs"
+    elif arm == "dual-path-table-P0-oos100":
+        lock_dir = ROOT / "outputs/simulate/dual-path-P0-oos100-logs"
+    elif arm == "dual-path-table-P0":
+        lock_dir = ROOT / "outputs/simulate/dual-path-P0-logs"
+    elif arm == "dual-path-table-T2":
+        lock_dir = ROOT / "outputs/simulate/dual-path-T2-logs"
+    elif arm == "dual-path-table-T1":
+        lock_dir = ROOT / "outputs/simulate/dual-path-T1-logs"
+    elif arm == "dual-path-table":
+        lock_dir = ROOT / "outputs/simulate/dual-path-T0-logs"
+    else:
+        lock_dir = ROOT / "outputs/simulate/dual-path-logs"
+    lock_dir.mkdir(parents=True, exist_ok=True)
+    handle = open(lock_dir / f"{model}.lock", "a+")
+    try:
+        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        print(f"skip: {model} already has a running {arm} job", file=sys.stderr)
+        handle.close()
+        raise SystemExit(0)
+    handle.seek(0)
+    handle.truncate()
+    handle.write(str(os.getpid()))
+    handle.flush()
+    return handle
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -38,6 +86,7 @@ def main(argv: list[str] | None = None) -> int:
         config["model"] = args.model
     if args.need_arm:
         config["need_arm"] = args.need_arm
+    lock = _acquire_dual_path_lock(config)
     try:
         summary = run_simulation(ROOT, config)
     except (OSError, ValueError, KeyError, CRError) as exc:

@@ -1,0 +1,3 @@
+subject_id,question_id,buy,parsed_choice,table_choice,table_prob,draw_u,need_intensity,price_intensity,price_skipped,tier,price,product_id
+1675,QID9_21,0,B,A,82,74,4,4,false,2,1.57,Great Value Milk Whole Vitamin D Gallon
+2053,QID9_28,0,B,A,44,43,3,3,false,4,4.14,"Coca-Cola Zero Sugar Soda Pop, 16.9 fl oz, 6 Pack Cans"
