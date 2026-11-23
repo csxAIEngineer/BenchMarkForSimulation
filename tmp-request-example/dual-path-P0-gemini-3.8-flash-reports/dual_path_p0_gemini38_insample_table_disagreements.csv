@@ -1,0 +1,8 @@
+subject_id,question_id,buy,parsed_choice,table_choice,table_prob,draw_u,need_intensity,price_intensity,price_skipped,tier,price,product_id
+471,QID9_4,1,A,B,44,44,3,3,false,4,3.94,"Cinnamon Toast Crunch Breakfast Cereal, Crispy Cinnamon Cereal, Family Size, 18.8 oz"
+1018,QID9_11,1,A,B,10,10,1,1,false,10,18.86,"Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & Pacific Cooler Juice Box Pouches, 30 ct Box, 6 fl oz Pouches"
+908,QID9_39,1,A,B,15,15,3,0,false,9,10.04,"Chobani Non-Fat Greek Yogurt, Vanilla Blended 32 oz, Plastic"
+820,QID9_37,1,A,B,64,80,3,4,false,1,0.45,"Smart Ones Three Cheese Ziti Marinara Frozen Meal, 9 Oz Box"
+286,QID9_30,1,A,B,26,26,3,2,false,8,20.77,"Great Value All Natural Chicken Wing Sections, 4 lb (Frozen)"
+522,QID9_29,1,A,B,25,25,0,4,false,1,5.83,"Purina Dog Chow Complete, Dry Dog Food for Adult Dogs High Protein, Real Chicken, 44 lb Bag"
+1854,QID9_18,1,A,B,18,18,0,2,false,9,1.58,Purina Fancy Feast Chicken Feast Classic Grain Free Wet Cat Food Pate - 3 oz. Can

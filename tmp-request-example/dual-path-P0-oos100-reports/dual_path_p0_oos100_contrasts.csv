@@ -1,0 +1,2 @@
+contrast,n,n_agree,agreement_rate,disagree_right_yes_left_no,disagree_right_no_left_yes,matched_buy_rate_left,matched_buy_rate_right
+P0_oos100_vs_human_oos100,4000,2450,0.6125000000,849,701,0.4195000000,0.4565000000

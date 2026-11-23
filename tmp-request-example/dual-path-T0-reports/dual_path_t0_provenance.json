@@ -1,0 +1,38 @@
+{
+  "script_path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual_path_t0_stats.py",
+  "m0_helper_script": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual_path_m0_stats.py",
+  "m0_helper_sha256": "8d59750dcfbd4077762a1f252a2a1579cec55438c203625ae50041b53d97f76a",
+  "official_m0_script_tmp": "/tmp/dual_path_m0_stats.py",
+  "official_m0_script_sha256": "8d59750dcfbd4077762a1f252a2a1579cec55438c203625ae50041b53d97f76a",
+  "scripts_match": true,
+  "t0_script_sha256": "64e5d7f677379df0b4643aab77e60057c60ef0146230d88f8fa8f5afafc75608",
+  "analysis_started_asia_shanghai": "2026-11-20 03:43:08 CST",
+  "analysis_ended_asia_shanghai": "2026-11-20 03:43:15 CST",
+  "timezone": "Asia/Shanghai",
+  "bootstrap": {
+    "replicates": 1000,
+    "seed": 42,
+    "cluster": "pid",
+    "method": "popbench.evaluate.need_dose_stats.bootstrap_arm"
+  },
+  "estimators": "identical to official M0 helpers imported from dual_path_m0_stats.py; T0 driver does not change IRLS/bootstrap/OLS",
+  "inputs": {
+    "t0_responses": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-T0/twin2k_500/responses.jsonl",
+    "t0_responses_sha256": "5fd15fa54f9ded267147280e384a1d3a4a6e45faa9924bdfb07ab7b0d9e48f1b",
+    "t0_manifest": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-T0/twin2k_500/manifest.json",
+    "t0_manifest_sha256": "26693c2874622d7ca8e8ad148b9b23fae0937a6ff9c2ff849b56da58f7ebfcef",
+    "m0_responses": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path/twin2k_500/responses.jsonl",
+    "m0_responses_sha256": "2b951cd6fdf786fa3cb5d71a9be653d09e7dc390b1e2d6574c577e57b8621a5a",
+    "default_responses": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/deepseek-flash/twin2k_500/responses.jsonl",
+    "default_responses_sha256": "abbfbd0066b3ee39ad969402b1d93868f726a670cc6c27098636f4837d2b0bcc",
+    "triplets": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/evaluate/triplets.parquet",
+    "triplets_file_sha256": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+    "triplets_expected_content_sha256": "5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433",
+    "sha256_match": false
+  },
+  "output_dir": "/tmp/dual-path-T0-reports",
+  "worktree_copy": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual-path-T0-reports",
+  "did_not_overwrite": "/tmp/dual-path-reports",
+  "sha256_match": false,
+  "sanity_check_m0_passed": true
+}

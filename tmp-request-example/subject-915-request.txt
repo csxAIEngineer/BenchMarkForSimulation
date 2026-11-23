@@ -1,0 +1,172 @@
+API payload for one subject (deepseek-flash, temperature=0, reasoning_effort omitted)
+subject_id: 915
+dataset: twin2k_500
+questions: 40
+
+========================================================================
+system
+========================================================================
+You answer as the person in the persona card. The card is copied from a survey. Do not add a life history. Reply with one JSON object and no other text:
+{"answers":[{"question_id":"...","answer":"..."}]}
+Copy each question_id exactly. Put only the three-line block in answer, in this form:
+[需求] <0-4>. <reason of at most 15 characters>
+[价格] <0-4>. <reason of at most 15 characters>  OR  [价格] 跳过  when the item is free ($0.00)
+[答案] 买  or  不买  (Yes / No purchase wording is also accepted)
+Do not explain outside that block. Do not compute any formula, coefficient, or probability.
+
+========================================================================
+user
+========================================================================
+## Persona
+Region: Which part of the United States do you currently live in?: West (WA, OR, ID, MT, WY, CA, NV, UT, CO, AZ, NM)
+Sex: What is the sex that you were assigned at birth?: Female
+Age: How old are you?: 50-64
+Educ: What is the highest level of schooling or degree that you have completed?: College graduate/some postgrad
+Race: What is your race or origin?: White
+Citizen: Are you a citizen of the United States?: Yes
+Marital: Which of these best describes you?: Never been married
+Religion: What is your present religion, if any?: Agnostic
+Attend: Aside from weddings and funerals, how often do you attend religious services?: Never
+Party: In politics today, do you consider yourself a: Democrat
+Income: Last year, what was your total family income from all sources, before taxes?: $50,000-$75,000
+Ideology: In general, would you describe your political views as: Liberal
+HHSize: Including yourself, how many people currently live in your household?: 1
+Employ: What is your current employment status?: Self-employed
+
+## Skill
+你在填写一份市场调查，不是在做消费决策咨询。你就是下面描述的这个人。
+回答要快，可以不一致，可以凭感觉；不要写长推理。
+
+请对每一道题分两路判断，再给最终答案，严格按格式输出：
+
+[需求] 只看商品本身：如果这个东西免费送你，你会不会要？
+      输出 0-4 的强度档，并给一句不超过 15 字的理由。
+      0=完全不要，1=不太想要，2=一般，3=比较想要，4=非常想要。
+      禁止参考价格、收入、预算、性价比。
+[价格] 只看这个价格相对于这件商品的值不值：
+      输出 0-4 的强度档，并给一句不超过 15 字的理由。
+      0=完全不值，1=不太值，2=一般，3=比较值，4=非常值。
+      禁止参考这个人的年龄、职业、收入、家庭、宗教等个人信息。
+      如果本题是免费（价格为 $0.00），这一路写「跳过」，不要给强度档。
+[答案] 只输出选项原文（买 / 不买），不要解释。
+
+## Questions
+question_id: QID9_1
+Please consider the following product category: Toilet Tissue. Suppose you are in a grocery store, and you see the following product in that category: Angel Soft Toilet Paper, 9 Mega Rolls, Soft and Strong Toilet Tissue. The product is priced at: $13.36. Would you or would you not purchase this product?
+
+question_id: QID9_2
+Please consider the following product category: Ground and Whole Bean Coffee. Suppose you are in a grocery store, and you see the following product in that category: Folgers Classic Roast Ground Coffee, Medium Roast, 40.3-Ounce Canister. The product is priced at: $15.89. Would you or would you not purchase this product?
+
+question_id: QID9_3
+Please consider the following product category: Bottled Water. Suppose you are in a grocery store, and you see the following product in that category: OZARKA Brand 100% Natural Spring Water, 16.9-ounce plastic bottles (Pack of 35). The product is priced at: $15.97. Would you or would you not purchase this product?
+
+question_id: QID9_4
+Please consider the following product category: Lunchmeat - Sliced - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Chopped Ham & Water product Deli Lunch Meat, 16 Oz Package. The product is priced at: $1.73. Would you or would you not purchase this product?
+
+question_id: QID9_5
+Please consider the following product category: Bakery - Fresh Cakes. Suppose you are in a grocery store, and you see the following product in that category: Little Debbie Zebra Cakes, 13 oz. The product is priced at: $0.00. Would you or would you not purchase this product?
+
+question_id: QID9_6
+Please consider the following product category: Cleaning Supplies. Suppose you are in a grocery store, and you see the following product in that category: ARM & HAMMER Pure Baking Soda, For Baking, Cleaning & Deodorizing, 1 lb Box. The product is priced at: $2.16. Would you or would you not purchase this product?
+
+question_id: QID9_7
+Please consider the following product category: Snacks - Tortilla Chips. Suppose you are in a grocery store, and you see the following product in that category: Doritos Nacho Cheese Tortilla Snack Chips, Party Size, 14.5 oz Bag. The product is priced at: $11.88. Would you or would you not purchase this product?
+
+question_id: QID9_8
+Please consider the following product category: Paper Towels. Suppose you are in a grocery store, and you see the following product in that category: Bounty Select-a-Size Paper Towels, 12 Double Rolls, White. The product is priced at: $22.18. Would you or would you not purchase this product?
+
+question_id: QID9_9
+Please consider the following product category: Dairy Products. Suppose you are in a grocery store, and you see the following product in that category: Land O Lakes Salted Stick Butter, 16 oz, 4 Sticks. The product is priced at: $0.00. Would you or would you not purchase this product?
+
+question_id: QID9_10
+Please consider the following product category: Refrigerated Bacon. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Fully Cooked Original Bacon, 2.52 oz Box. The product is priced at: $5.98. Would you or would you not purchase this product?
+
+question_id: QID9_11
+Please consider the following product category: Fresh Eggs. Suppose you are in a grocery store, and you see the following product in that category: Eggland's Best Classic Extra Large White Eggs, 12 count. The product is priced at: $3.18. Would you or would you not purchase this product?
+
+question_id: QID9_12
+Please consider the following product category: Refrigerated Deli Meats. Suppose you are in a grocery store, and you see the following product in that category: Goya Cooked Ham 16 oz. The product is priced at: $17.99. Would you or would you not purchase this product?
+
+question_id: QID9_13
+Please consider the following product category: Detergents - Heavy Duty - Liquid. Suppose you are in a grocery store, and you see the following product in that category: Purex Liquid Laundry Detergent Plus OXI, Stain Defense Technology, 128 Fluid Ounces, 85 Wash Loads. The product is priced at: $15.95. Would you or would you not purchase this product?
+
+question_id: QID9_14
+Please consider the following product category: Yogurt - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Chobani Non-Fat Greek Yogurt, Vanilla Blended 32 oz, Plastic. The product is priced at: $1.12. Would you or would you not purchase this product?
+
+question_id: QID9_15
+Please consider the following product category: Cookies. Suppose you are in a grocery store, and you see the following product in that category: Little Debbie Oatmeal Creme Pies, 12 ct, 16.2 oz. The product is priced at: $2.14. Would you or would you not purchase this product?
+
+question_id: QID9_16
+Please consider the following product category: Candy - Non-Chocolate. Suppose you are in a grocery store, and you see the following product in that category: HARIBO Goldbears Original Gummy Bears, 28.8oz Stand Up Bag. The product is priced at: $5.18. Would you or would you not purchase this product?
+
+question_id: QID9_17
+Please consider the following product category: Candy - Chocolate. Suppose you are in a grocery store, and you see the following product in that category: Hershey's Milk Chocolate Candy, Bars 1.55 oz, 6 Count. The product is priced at: $1.30. Would you or would you not purchase this product?
+
+question_id: QID9_18
+Please consider the following product category: Baby Milk and Milk Flavoring. Suppose you are in a grocery store, and you see the following product in that category: Horizon Organic Shelf-Stable Whole Milk Boxes, 8 oz., 12 Pack. The product is priced at: $27.96. Would you or would you not purchase this product?
+
+question_id: QID9_19
+Please consider the following product category: Fruit Drinks. Suppose you are in a grocery store, and you see the following product in that category: Kool Aid Jammers Variety Pack with Tropical Punch, Grape & Cherry Kids Drink 0% Juice Box Pouches, 30 Ct Box, 6 fl oz Pouches. The product is priced at: $4.36. Would you or would you not purchase this product?
+
+question_id: QID9_20
+Please consider the following product category: Frozen Novelties. Suppose you are in a grocery store, and you see the following product in that category: Pop-Ice Assorted Fruit Freezer Ice Pops, Gluten-Free Snack, 1.5 oz, 80 Count Fruit Pops. The product is priced at: $7.40. Would you or would you not purchase this product?
+
+question_id: QID9_21
+Please consider the following product category: Pain Remedies - Headache. Suppose you are in a grocery store, and you see the following product in that category: Tylenol Extra Strength Caplets with 500 mg Acetaminophen, 100 Ct. The product is priced at: $6.58. Would you or would you not purchase this product?
+
+question_id: QID9_22
+Please consider the following product category: Fresh Fruit. Suppose you are in a grocery store, and you see the following product in that category: Fresh Raspberries, 12 oz Container. The product is priced at: $2.84. Would you or would you not purchase this product?
+
+question_id: QID9_23
+Please consider the following product category: Snacks - Potato Chips. Suppose you are in a grocery store, and you see the following product in that category: Lay's Classic Potato Snack Chips, Party Size, 13 oz Bag. The product is priced at: $6.53. Would you or would you not purchase this product?
+
+question_id: QID9_24
+Please consider the following product category: Batteries. Suppose you are in a grocery store, and you see the following product in that category: Duracell Coppertop AA Battery, Long Lasting Double A Batteries, 16 Pack. The product is priced at: $12.78. Would you or would you not purchase this product?
+
+question_id: QID9_25
+Please consider the following product category: Cereal - Ready to Eat. Suppose you are in a grocery store, and you see the following product in that category: Cinnamon Toast Crunch Breakfast Cereal, Crispy Cinnamon Cereal, Family Size, 18.8 oz. The product is priced at: $2.96. Would you or would you not purchase this product?
+
+question_id: QID9_26
+Please consider the following product category: Pet Supplies - Dog Food. Suppose you are in a grocery store, and you see the following product in that category: Purina Dog Chow Complete, Dry Dog Food for Adult Dogs High Protein, Real Chicken, 44 lb Bag. The product is priced at: $46.67. Would you or would you not purchase this product?
+
+question_id: QID9_27
+Please consider the following product category: Refrigerated Entrees. Suppose you are in a grocery store, and you see the following product in that category: John Soules Foods Chicken Breast Fajita Strips, Refrigerated, 16oz, 18g Protein per 3oz Serving Size. The product is priced at: $10.76. Would you or would you not purchase this product?
+
+question_id: QID9_28
+Please consider the following product category: Soft Drinks - Low Calorie. Suppose you are in a grocery store, and you see the following product in that category: Coca-Cola Zero Sugar Soda Pop, 16.9 fl oz, 6 Pack Cans. The product is priced at: $2.07. Would you or would you not purchase this product?
+
+question_id: QID9_29
+Please consider the following product category: Light Beer (Low Calorie/Alcohol). Suppose you are in a grocery store, and you see the following product in that category: Bud Light Beer, 24 Pack, 12 fl oz Aluminum Cans, 4.2% ABV, Domestic Lager. The product is priced at: $12.59. Would you or would you not purchase this product?
+
+question_id: QID9_30
+Please consider the following product category: Frankfurters - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Classic Uncured Beef Franks Hot Dogs, 10 ct Pack. The product is priced at: $7.88. Would you or would you not purchase this product?
+
+question_id: QID9_31
+Please consider the following product category: Ice Cream. Suppose you are in a grocery store, and you see the following product in that category: Haagen Dazs Coffee Ice Cream, Gluten Free, Kosher, 14.0 oz. The product is priced at: $2.51. Would you or would you not purchase this product?
+
+question_id: QID9_32
+Please consider the following product category: Soft Drinks - Carbonated. Suppose you are in a grocery store, and you see the following product in that category: Coca-Cola Soda Pop, 12 fl oz, 12 Pack Cans. The product is priced at: $8.26. Would you or would you not purchase this product?
+
+question_id: QID9_33
+Please consider the following product category: Beer. Suppose you are in a grocery store, and you see the following product in that category: Stella Artois Lager, 12 Pack, 11.2 fl oz Glass Bottles, 5% ABV, Domestic Beer. The product is priced at: $0.00. Would you or would you not purchase this product?
+
+question_id: QID9_34
+Please consider the following product category: Soup. Suppose you are in a grocery store, and you see the following product in that category: Maruchan Ramen Noodle Chicken Flavor Soup, 3 Oz, 12 Count Shelf Stable Package. The product is priced at: $3.99. Would you or would you not purchase this product?
+
+question_id: QID9_35
+Please consider the following product category: Fruit Juice. Suppose you are in a grocery store, and you see the following product in that category: Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & Pacific Cooler Juice Box Pouches, 30 ct Box, 6 fl oz Pouches. The product is priced at: $13.20. Would you or would you not purchase this product?
+
+question_id: QID9_36
+Please consider the following product category: Frozen Italian Entrees. Suppose you are in a grocery store, and you see the following product in that category: Smart Ones Three Cheese Ziti Marinara Frozen Meal, 9 Oz Box. The product is priced at: $3.62. Would you or would you not purchase this product?
+
+question_id: QID9_37
+Please consider the following product category: Cold Remedies - Adult. Suppose you are in a grocery store, and you see the following product in that category: Equate Value Size Honey Lemon Cough Drops with Menthol, 160 Count. The product is priced at: $7.49. Would you or would you not purchase this product?
+
+question_id: QID9_38
+Please consider the following product category: Dairy - Milk - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Great Value Milk Whole Vitamin D Gallon. The product is priced at: $0.00. Would you or would you not purchase this product?
+
+question_id: QID9_39
+Please consider the following product category: Frozen Foods. Suppose you are in a grocery store, and you see the following product in that category: Great Value All Natural Chicken Wing Sections, 4 lb (Frozen). The product is priced at: $18.17. Would you or would you not purchase this product?
+
+question_id: QID9_40
+Please consider the following product category: Cat Food - Wet Type. Suppose you are in a grocery store, and you see the following product in that category: Purina Fancy Feast Chicken Feast Classic Grain Free Wet Cat Food Pate - 3 oz. Can. The product is priced at: $0.00. Would you or would you not purchase this product?

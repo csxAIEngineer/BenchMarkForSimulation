@@ -1,0 +1,68 @@
+{
+  "generated_at": "2026-11-21 00:27:30 CST",
+  "model": "deepseek-flash",
+  "skill_version": "P0",
+  "official_human_wave": "wave4/outcomes.jsonl",
+  "human_reference_fixed": {
+    "p0": 0.731,
+    "p100": 0.381,
+    "p200": 0.122,
+    "alpha": 1.0,
+    "beta": -0.01486
+  },
+  "did_not_overwrite": [
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865/twin2k_500/manifest.json",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865-tail/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos100/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/evaluate/triplets.parquet",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/prepro/twin2k_500/sample.json",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1865/sample_p0_oos1865.json",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos100/sample_p0_oos100.json",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1865/triplets_p0_oos1865.parquet",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos100/triplets_p0_oos100.parquet",
+    "/tmp/dual-path-P0-reports",
+    "/tmp/dual-path-P0-oos100-reports",
+    "/tmp/dual-path-reports",
+    "/tmp/dual-path-T0-reports",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual-path-P0-reports",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual-path-P0-oos100-reports"
+  ],
+  "estimators": "purchase rates: official arm_core/logit_block/raw_rate from dual_path_m0_stats + dual_path_t0_stats; six metrics: buy mapped to YES_OPTION/NO_OPTION, then popbench.evaluate.person.score_pricing_persons and arm_a_report._matched-style mean_tvd_by_item / match_option",
+  "oos_note": "π estimated on the locked 93 only; 1865 and 1965 people were not used to refill the table or to re-estimate official human refs 0.731/0.381/0.122",
+  "script_path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual_path_p0_oos1865_stats.py",
+  "script_sha256": "04747ed3fef52f8b4686a28c3871fdae153d1a599b27ce21af8d61483110d579",
+  "protected_sha256_before": {
+    "insample_p0_responses": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+    "official_triplets": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+    "official_sample": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+    "oos100_responses": "4a3d273e2f9720af09423cf83b8c2a0215a738df8e22476267bd7aeceafb1709",
+    "oos100_manifest": "8b3a817452f14572780f0b689c512fa18cfe9b76f373385affa15ceb61b931ce",
+    "front_responses": "8724c64837e25bf3994e59a1ed57b1f867d9aafea4357cf623090299f86a438f",
+    "front_manifest": "824f42687506cfd6e1483832532735a322390679bf68ef2053417d80b92f578b",
+    "tail_responses": "d6488e70e5c2de7e1f9a8ac4bee3e2c7f501289af9f33134a50ef7879536d0a5",
+    "sample_1865": "27d1c32421082f23c69e7e1ee3facbaad6d3240bc081e1091ab264a863c9ec08",
+    "sample_100": "8a9f17d9741149673e894e302675ba22604b71499ae148948bb603b320c1e827",
+    "triplets_1865": "18c3cc5b07e74befe9b0be4c0462749c4d77d95307f2680ae2901f2507310a0a",
+    "triplets_100": "266048a1f02cbe5e6a2cf6a4dd698471ff1fd36119f38bd8367f8d35f636fd16",
+    "outcomes": "c25aadbcde7c5b462d4316ad463f1e3dd3aef75219faf9b58a18f5358be03109",
+    "oos100_results": "8b2fe0073a83834d11a60577be9f66f9edb13af1921f92eaa15108c79af265b6",
+    "oos100_six": "388f286b970ad689418b883e5c41e007d35271139f96b7d201b1c8c2f675628e"
+  },
+  "oos100_self_check": {
+    "ok": true,
+    "checked": "official P0-oos100 purchase-rate core + wave4 six metrics reproduced exactly"
+  },
+  "output_dir": "/tmp/dual-path-P0-oos1965-reports",
+  "worktree_copy": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual-path-P0-oos1965-reports",
+  "combined": {
+    "path": "/tmp/p0-oos1965/responses.jsonl",
+    "size": 56048732,
+    "mtime_epoch": 1795192213.5449808,
+    "mtime_cst": "2026-11-21 00:30:13 CST",
+    "sha256": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+    "n_rows": 78600,
+    "n_subjects": 1965
+  }
+}

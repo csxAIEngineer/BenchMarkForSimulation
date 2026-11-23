@@ -1,0 +1,9 @@
+subject_id,question_id,buy,parsed_choice,table_choice,table_prob,draw_u,need_intensity,price_intensity,price_skipped,tier,price,product_id
+2016,QID9_32,1,A,B,21,23,3,1,false,7,5.98,"Oscar Mayer Fully Cooked Original Bacon, 2.52 oz Box"
+1516,QID9_21,1,A,B,26,31,3,2,false,9,7.06,Great Value Milk Whole Vitamin D Gallon
+2055,QID9_27,1,A,B,26,27,3,2,false,10,8.66,"Oscar Mayer Chopped Ham & Water product Deli Lunch Meat, 16 Oz Package"
+2055,QID9_32,1,A,B,26,34,3,2,false,7,13.20,"Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & Pacific Cooler Juice Box Pouches, 30 ct Box, 6 fl oz Pouches"
+2055,QID9_40,1,A,B,26,34,3,2,false,10,11.88,"Doritos Nacho Cheese Tortilla Snack Chips, Party Size, 14.5 oz Bag"
+215,QID9_26,1,A,B,26,28,3,2,false,8,17.55,"Tylenol Extra Strength Caplets with 500 mg Acetaminophen, 100 Ct"
+1576,QID9_27,1,A,B,26,28,3,2,false,10,7.84,Great Value Milk Whole Vitamin D Gallon
+1976,QID9_17,1,A,B,44,82,3,3,false,2,2.38,"Doritos Nacho Cheese Tortilla Snack Chips, Party Size, 14.5 oz Bag"

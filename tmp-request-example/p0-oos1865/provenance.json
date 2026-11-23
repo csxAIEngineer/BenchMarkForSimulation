@@ -1,0 +1,41 @@
+{
+  "arm": "dual-path-table-P0-oos1865",
+  "content_sha256": "9d69db24f0fa85ca3266a75d4fc459a42c537c7578d7fe2adc815dbe0a360c6b",
+  "file_sha256": "18c3cc5b07e74befe9b0be4c0462749c4d77d95307f2680ae2901f2507310a0a",
+  "n_questions": 74600,
+  "n_subjects": 1865,
+  "n_free_tier": 6769,
+  "sample_seed": 42,
+  "sample_file": "tmp-request-example/p0-oos1865/sample_p0_oos1865.json",
+  "triplets": "tmp-request-example/p0-oos1865/triplets_p0_oos1865.parquet",
+  "product_maxima_from": "locked 93 in outputs/prepro/twin2k_500/sample.json (identical to all 2058)",
+  "official_triplets_untouched": "outputs/evaluate/triplets.parquet",
+  "official_triplets_file_sha256": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+  "excluded_oos100": "tmp-request-example/p0-oos100/sample_p0_oos100.json",
+  "skill_version": "P0",
+  "pi_table_frozen": true,
+  "first10_subject_ids": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10"
+  ],
+  "last10_subject_ids": [
+    "2046",
+    "2047",
+    "2048",
+    "2049",
+    "2050",
+    "2051",
+    "2053",
+    "2056",
+    "2057",
+    "2058"
+  ]
+}

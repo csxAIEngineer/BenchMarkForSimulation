@@ -1,140 +1,141 @@
 # popbench
 
-用大语言模型做人口模拟的基准。代码分成三层，互不越界：
-
-| 层 | 目录 | 做什么 |
-| --- | --- | --- |
-| 数据 | `src/popbench/datasets/` | 下载、缓存、读出统一 schema |
-| 模拟 | `src/popbench/models/` | 一种人物卡方法一个目录，只生成 persona + 题目输入包 |
-| 通信 | `src/popbench/comms/` | 把输入包发给 LLM：provider、重试、磁盘缓存、JSON 解析 |
-
-包名仍叫 `popbench`，避免和 Hugging Face 的 `datasets` 库撞名。命令行入口是 `benchmark`，`popbench` 是同一个程序。
-
-```mermaid
-flowchart LR
-  datasets[datasets]
-  models[models]
-  comms[comms]
-  datasets -->|"DatasetBundle"| models
-  models -->|"PromptPackage"| comms
-```
-
-模拟层不导入 `httpx` 或 `cr_api`。通信层不决定人物卡怎么写。
-
-## 数据集
-
-| 注册名 | 目录 | 来源 | 单位 |
-| --- | --- | --- | --- |
-| `twin2k_500` | `datasets/twin2k_500/` | [LLM-Digital-Twin/Twin-2K-500](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500) | 真人受访者 |
-| `twin2k_mega_study` | `datasets/twin2k_mega_study/` | [Twin-2K-500-Mega-Study](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500-Mega-Study) | 同一批 pid 上的 19 个后续研究 |
-| `simbench` | `datasets/simbench/` | [pitehu/SimBench](https://huggingface.co/datasets/pitehu/SimBench) | **群体分布**，不生成个体 |
-| `bdm_lettuce` | `datasets/bdm_lettuce/` | [Gibson & Li, Borealis 10.5683/SP3/CDLUEZ](https://doi.org/10.5683/SP3/CDLUEZ) | 610 名加拿大受访者 |
-
-SimBench 的正式拼写是 SimBench。`SimBechMark` 只在命令行里被认成 `simbench`。每一行是一个群体提示加选项份额（`human_answer`），加载器拒绝带 `pid` 的个体微数据。当前人物卡 `atus_expanded` 只扩写有人口学的个体，不会把 SimBench 群体拆成虚构的人。群体模拟要等以后的方法。
-
-Mega-Study 的行只有新问卷和真人答案。用 `atus_expanded` 前加 `--attach-twin2k`，按 pid 接上 Twin-2K-500 的人口学，不另造受访者。
-
-`bdm_lettuce` 是 Gibson 与 Li 的加拿大生菜支付意愿实验（CC-BY 4.0）。别名 `canada_bdm`。每一行是一个 `pid`。`atus_expanded` 读取 `survey_*` 里的年龄、性别、教育和收入：收入短语用来判断是否超过 5 万美元，学历短语用来选择生活史模板。家庭规模、政治倾向、谁买菜、谁做饭会作为 Basics 里的标签。六项 WTP 和 `conclusion_purchased_product` 只放在 `Gold` 上。`benchmark fetch bdm_lettuce` 从 Borealis 把 CSV、README 和问卷 docx 缓存到 `data/bdm_lettuce/`。
-
-缓存写在 `data/`，已在 `.gitignore` 里，不要提交。
-
-## 人物卡方法
-
-`models/atus_expanded/` 根据已有人口学（以及可选的 ATUS 分钟）写成 `## Basics` 和短的 `## Life history`。没有人口学就不会造一个人。SimBench 的群体行会被拒绝。
-
-`models/atus_expanded_skill/` 使用同一张卡，并在卡下附上「类人问卷孪生」说明和一张按人物 id 固定的倾向卡。定价题模型只交 `buy_prob`，外层按 `seed:person_id:buy:item_id` 做 Bernoulli（概率夹在 0.15–0.85）。选择题交 `probs`，外层按 `seed:person_id:choice:item_id` 抽样。数值题仍直接作答。
-
-题目的标准答案放在 `Gold` 上。人物卡方法读不到它。
+三块本地流程：制作人物卡、经 CR API 做定价模拟、评价模拟结果。仓库只提交代码和上游源文件锁。人物卡、抽样、outcomes、模拟回复和评价报告都写在本机，不入库。
 
 ## 安装
 
 需要 Python 3.11 或更新版本。
 
 ```bash
-python -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 ```
 
-没有密钥时用 `--provider mock`。要打真实接口，把密钥写进 `.env`（见 `.env.example`）：
+模拟需要 `CR_API_KEY`。复制 `.env.example` 为 `.env` 后填写。`.env` 不入库。评价和人物卡构建不调用模型。
 
-- `openai`：`OPENAI_API_KEY` / `OPENAI_BASE_URL`，或 DeepSeek 的 `DEEPSEEK_API_KEY` / `DEEPSEEK_BASE_URL`
-- `cr`：`CR_API_KEY`，走仓库里的 `cr_api.CRClient`
+## 1. 人物卡预处理
 
-## 拉取数据
+把 Twin-2K-500 与加拿大 BDM 生菜实验的原文基本资料抄成人物卡，并按种子 42 抽样。不调用语言模型，不补写生活史，不把空单元格写成倾向。Twin-2K 给模型看的正文只有 14 行 `标签: 题干: 答案`，标签是短英文，不含题号、中文和 Identity。题号只留在 `basic_info`。BDM 与这 14 项不是同一问卷，差异见 `experiments/prepro/README.md`。算法、列约束和源文件锁也在那里。锁文件是 `experiments/prepro/source-lock.json`。
 
-```bash
-benchmark fetch twin2k_500
-benchmark fetch twin2k_mega_study --study privacy --limit 20
-benchmark fetch simbench --split SimBenchPop --limit 20
-benchmark fetch bdm_lettuce
+下面是 `subject_id` 为 1 的模型侧 `text`。这不是审计用的 `basic_info`；QID 和 evidence 不在这段正文里。
+
+```text
+Region: Which part of the United States do you currently live in?: Midwest (ND, SD, NE, KS, MN, IA, MO, WI, IL, MI, IN, OH)
+Sex: What is the sex that you were assigned at birth?: Female
+Age: How old are you?: 30-49
+Educ: What is the highest level of schooling or degree that you have completed?: Some college, no degree
+Race: What is your race or origin?: Black
+Citizen: Are you a citizen of the United States?: Yes
+Marital: Which of these best describes you?: Married
+Religion: What is your present religion, if any?: Nothing in particular
+Attend: Aside from weddings and funerals, how often do you attend religious services?: A few times a year
+Party: In politics today, do you consider yourself a: Independent
+Income: Last year, what was your total family income from all sources, before taxes?: $50,000-$75,000
+Ideology: In general, would you describe your political views as: Moderate
+HHSize: Including yourself, how many people currently live in your household?: 3
+Employ: What is your current employment status?: Part-time employment
 ```
 
-`twin2k_500` 读 Hub 上的 `full_persona` 和 `wave_split`。Mega-Study 默认会拉全部 19 个 study，体积大约几百 MB，试跑请加 `--study` 和 `--limit`。SimBench 的 split 是 `SimBenchPop` 和 `SimBenchGrouped`。
-
-也可以：
-
 ```bash
-python scripts/fetch_datasets.py simbench --split SimBenchPop --limit 20
+python3 scripts/build_prepro.py
+python3 scripts/build_prepro.py --verify
 ```
 
-## 最小模拟
+本地产物：
 
-用 mock，不访问网络上的模型：
+| 路径 | 内容 |
+| --- | --- |
+| `data/prepro/raw/` | 按锁下载的上游文件 |
+| `data/prepro/outcomes/` | 留出的定价答案，不进人物卡 |
+| `outputs/prepro/` | `cards.jsonl`、`sample.json`、`distribution.json`、`exclusions.json`、`field_map.json`、`wave_audit.json`、`manifest.json` |
 
-```bash
-benchmark fetch twin2k_500 --limit 2
-benchmark simulate \
-  --dataset twin2k_500 \
-  --method atus_expanded \
-  --provider mock \
-  --limit 1 \
-  --out runs/minimal
-```
+这些目录已在 `.gitignore` 里。`--verify` 只核对本地产物的哈希，不把它们提交进 git。`--init-source-lock` 才会改写锁，复现时不要加。
 
-结果在 `runs/minimal/responses.jsonl`。同一输入会进 `runs/minimal/cache/`。
+## 2. 经 CR API 模拟
 
-同一个人的多道题合成一次模型请求：人物卡写在消息顶部，后面跟一批题目。`--batch-size` 默认 15。返回的 JSON 是 `{"answers": [{"question_id", "answer", "rationale"}, ...]}`；SimBench 的分布题用 `distribution` 代替 `answer`。`responses.jsonl` 仍是一题一行。磁盘缓存按整批请求计算，不是按单题。成功的批次会留下缓存，重跑时可以接着未完成的批次。
+`cr_api.CRClient` 是唯一的模型入口，地址为 `https://api.creative-reasoning.com`。模型 id 必须在 `cr_api.TEXT_MODELS` 里。默认 `deepseek-v4-pro`。每个人物卡一次请求，问题来自留出 outcomes 的题干或 BDM 出价刺激，人类答案不放进请求。
 
-SimBench 仍然可以 `benchmark fetch simbench` 下载。现在没有对应的人物卡方法，`atus_expanded` 会拒绝这些群体行。
-
-Mega-Study 接上 Twin-2K 人口学后再模拟：
+先完成本地人物卡构建，再：
 
 ```bash
-benchmark fetch twin2k_500 --limit 50
-benchmark fetch twin2k_mega_study --study privacy --limit 5
-benchmark simulate \
-  --dataset twin2k_mega_study \
-  --study privacy \
-  --method atus_expanded \
-  --attach-twin2k \
-  --provider mock \
-  --limit 1
+python3 scripts/simulate.py
+python3 scripts/simulate.py --model deepseek-v4-pro --limit-subjects 1
 ```
 
-加拿大 BDM 生菜支付意愿，用同一张人物卡：
+配置在 `config/simulate.json`。不写 `reasoning_effort` 时，请求不带这个字段，回复仍写到 `outputs/simulate/<model>/<dataset>/responses.jsonl`，缓存键与以前相同。这不是已经证明的「推理关闭」，只是 API 默认。
+
+显式设置 `reasoning_effort`（例如 `none`、`low`、`medium`、`high`）后，字段会传给 `CRClient.chat`，并进入缓存键。文件改写到 `outputs/simulate/<model>__reasoning-<effort>/` 和 `outputs/simulate/cache/<model>__reasoning-<effort>/`，不会读取或覆盖默认目录。清单记录 `model`、`temperature` 和 `reasoning_effort`。某个取值被 API 拒绝时，换一个已记录的允许值，不要把温度偷偷改掉。
 
 ```bash
-benchmark fetch bdm_lettuce
-benchmark simulate \
-  --dataset bdm_lettuce \
-  --method atus_expanded \
-  --provider mock \
-  --limit 1
+python3 scripts/simulate.py /tmp/simulate-twin-only.json
 ```
 
-`canada_bdm` 是 `bdm_lettuce` 的别名。
+`/tmp` 配置里可以加 `"reasoning_effort": "none"` 或 `"medium"`。温度仍由该配置的 `temperature` 决定。2026-11-10 对这 7 个模型各发了一条短消息、温度 0：`none` 在 claude-opus-5-5、deepseek-v4-flash、MiniMax-M3.1-Flash 上返回 400。`low` 对 gemini-3.8-flash 不产生 `reasoning_content`，`medium` 对除 claude-opus-5-5 以外的模型都会产生。因此显式开启统一用 `medium`，显式关闭只用 API 接受的 `none`。省略字段的旧 93 人结果不标成关闭。
 
-换真实模型时把 `--provider mock` 换成 `openai` 或 `cr`，并用 `--model` 指定模型名。`cr` 的默认模型是 `deepseek-v4-pro`。
+One question per request is a separate protocol. Set `"questions_per_request": 1` with `"reasoning_effort": "none"` and `"temperature": 0`. Each call sends the persona card and that question only. Files go to `outputs/simulate/<model>__reasoning-none__single-q/` and the matching cache directory. The cache key includes the subject and question, so a resumed run skips finished items. This does not read or write `outputs/simulate/<model>/` or `outputs/simulate/<model>__reasoning-none/`. The config is `config/simulate_single_q_none.json`.
+
+```bash
+python3 scripts/simulate.py config/simulate_single_q_none.json --model gemini-3.8-flash
+```
+
+The three-option arm is also batched: one persona card and all 40 pricing questions, with reasoning left unset and temperature copied from the default run. Each question keeps the wave-4 stem and replaces the two purchase lines with three letters whose order is a hash of person and product. Files go to `outputs/simulate/<model>__three-option/` and the matching cache. This does not read or write the default, `__reasoning-*`, or `__single-q` directories. The config is `config/simulate_three_option.json`.
+
+```bash
+python3 scripts/simulate.py config/simulate_three_option.json --model gemini-3.8-flash
+```
+
+The need-inject arm is batched the same way as the default two-option run. Reasoning stays unset and temperature stays 0. Each stem keeps the official Yes/No options. One need sentence, chosen by a hash of person and product, is inserted between the price and `Would you`. Files go to `outputs/simulate/<model>__need-inject/` and the matching cache. The locked triplets in `outputs/evaluate/triplets.parquet` are not resampled. The config is `config/simulate_need_inject.json`.
+
+```bash
+python3 scripts/simulate.py config/simulate_need_inject.json --model gemini-3.8-flash
+```
+
+The need-dose arms reuse that two-option batch. Each arm inserts one fixed sentence into all 3,720 questions. N1 through N4 write `outputs/simulate/<model>__need-dose/twin2k_500/<arm>/`. BUD writes `outputs/simulate/<model>__budget/`. Temperature stays 0 and `reasoning_effort` stays omitted. The cache key includes `need_arm`. The config is `config/simulate_need_dose.json`.
+
+```bash
+python3 scripts/simulate.py config/simulate_need_dose.json --model gemini-3.8-flash --need-arm N1
+```
+
+## 3. 评价
+
+不调用模型。把模拟回复和留出的人类答案按 `dataset + subject_id + question_id` 对齐，不按行序。报告仍包含分类题的 TVD 与群体 Top-1，以及 BDM 出价的原有指标。Twin2K 定价题另外给出个人层指标。短答（`Yes` / `No` / `Would purchase`）按确定规则对齐到留出的整句选项后再编码，规则见 `popbench.evaluate.options`。对不上的答复保持未映射，算作个人准确率的错误，也不进入购买率。
+
+群体 `categorical.mean_top1_acc` 只看每一题上全体答案的众数是否重合，不是个人准确率。
+
+| 字段 | 方向 | 含义 |
+| --- | --- | --- |
+| `individual_accuracy_micro` | ↑ | 可评分的（人，题）对里，编码后与该人留出答案一致的比例 |
+| `individual_accuracy_macro` | ↑ | 每个至少有一题可评分的人先算准确率，再对人取不加权平均 |
+| `cross_person_pearson` | ↑ | 每人在同一组定价题上的购买率（Yes=1）的 Pearson 相关 |
+| `cross_person_spearman` | ↑ | 同上购买率的 Spearman 相关，并列取平均秩 |
+| `glass_delta` | →0 | `(模型购买率均值 - 人类购买率均值) / 人类购买率样本标准差`，`ddof=1`。正数表示模型比人类更倾向购买 |
+| `sd_ratio` | →1 | 模型与人类购买率的样本标准差之比，`ddof=1`。小于 1 表示人与人之间的差异被压扁 |
+
+购买率是这组共同题目上的 Yes 比例，不是出价，也不从二元选择反推 WTP。只有在共同题目上每题都能编成 0/1 的人进入相关、Glass Δ 和 SD 比；覆盖人数和未映射、解析错误、重复冲突都写在 `coverage` 里。样本标准差为 0 或完整人数少于 2 时，对应指标是 JSON `null` 并带 `reason`，不写成 0、NaN 或 Infinity。BDM 出价仍用原来的总体标准差 Glass Δ，不受这组个人购买率指标影响。
+
+```bash
+python3 scripts/evaluate.py
+```
+
+报告写到 `outputs/evaluate/report.json`。Twin2K 的个人层结果在 `datasets.twin2k_500.pricing_person`。
+
+## 4. 免费价格端点
+
+不调用模型，也不读 BDM。锁定样本里的定价刺激没有单独的 `price_shown` 列。价格是 wave 4 `QuestionText` 里固定句子的 `$X.XX`，已经抄在 `outcomes.jsonl` 的 `question_text`。句子对不上就不解析，不当成免费。`$0.00` 是该商品自身最高正价的 0% 档，后面还有 10% 到 100% 共十档，四舍五入到分。不同商品的美元价格不混在一条曲线里。等权曲线先在商品内算购买率，再对有观测的商品取平均。
+
+非递增指相邻已观测档的购买率不上升。持平可以。上升才算一次向上跳。没有观测的档是缺失，不是需求为零。这是被试被分配到不同价格格子后的描述，不是同一个人的反事实需求，也不是对原论文样本或模型的复现。
+
+```bash
+python3 scripts/free_price_demand.py
+```
+
+配置是 `config/free_price.json`。汇总写到 `outputs/evaluate/free_price/`。免费档的主购买率只用双方都映射成功的报价。未映射、解析失败和冲突报价留在未知里，并同时给出把未知全部当成拒绝或全部当成购买的上下界。
 
 ## 测试
 
 ```bash
-pytest
+python3 -m pytest -q
 ```
 
-测试使用本地夹具和 mock provider，不下载 Hub 数据。
-
-## 这一版删掉了什么
-
-旧的实验入口（ATUS 人群划分、七类题 TVD 对比、jin10 时事拼接、经济切片、访问者访谈）混在取数、提示词和 HTTP 里。它们已从本分支移除，历史仍在 `main`。数据缓存本来就不入库。
+测试使用夹具和假的 CR 客户端，不下载数据，也不读取密钥。

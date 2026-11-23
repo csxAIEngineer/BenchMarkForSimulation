@@ -1,0 +1,19 @@
+{
+  "cards_dir": "outputs/prepro",
+  "outcomes_dir": "data/prepro/outcomes",
+  "output_dir": "outputs/simulate",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "use_sample": true,
+  "sample_file": "tmp-request-example/p0-oos1965-prep/sample_p0_oos1965_tail.json",
+  "temperature": 0,
+  "timeout": 300,
+  "attempts": 3,
+  "limit_subjects": null,
+  "arm": "dual-path-table-P0-oos1965-tail",
+  "output_storage": "gemini-3.5-flash__dual-path-P0-oos1965-tail",
+  "questions_per_request": "all",
+  "triplets": "tmp-request-example/p0-oos1965-prep/triplets_p0_oos1965.parquet",
+  "triplet_sha256": "6c57a3ff1bbae3aa214941bb7cfb7788f666e4641d957040067f095ad62074d6"
+}

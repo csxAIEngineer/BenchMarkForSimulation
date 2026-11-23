@@ -1,0 +1,360 @@
+{
+  "generated_at": "2026-11-21 01:32:17 CST",
+  "model": "gemini-3.8-flash",
+  "arm": "P0-insample93",
+  "in_sample": true,
+  "skill_version": "P0",
+  "official_human_wave": "wave4/outcomes.jsonl",
+  "human_reference_fixed": {
+    "p0": 0.731,
+    "p100": 0.381,
+    "p200": 0.122,
+    "alpha": 1.0,
+    "beta": -0.01486
+  },
+  "did_not_overwrite": [
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/prepro/twin2k_500/sample.json",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/evaluate/triplets.parquet",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos100/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865-tail/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1865/sample_p0_oos1865.json",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1865/triplets_p0_oos1865.parquet",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1965/responses.jsonl",
+    "/tmp/p0-oos1965/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/gemini-3.8-flash__dual-path-P0/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/gemini-3.8-flash__dual-path-P0-tail/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual_path_p0_oos1865_stats.py"
+  ],
+  "did_not_start": [
+    "P0-oos1965",
+    "any other model",
+    "GLM",
+    "T2"
+  ],
+  "estimators": "purchase rates: official arm_core/logit_block/raw_rate from dual_path_m0_stats + dual_path_t0_stats; six metrics: buy mapped to YES_OPTION/NO_OPTION, then popbench.evaluate.person.score_pricing_persons and arm_a_report._matched-style mean_tvd_by_item / match_option",
+  "in_sample_note": "π estimated on the locked 93; this run is in-sample on those same 93 people.",
+  "script_path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual_path_p0_gemini38_insample_stats.py",
+  "script_sha256": "382117f1b37ff07558c04ed2e9d103ad79fdf1eb5b32b6e0a72054773770d965",
+  "official_functions_script": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual_path_p0_oos1865_stats.py",
+  "official_functions_script_sha256": "04747ed3fef52f8b4686a28c3871fdae153d1a599b27ce21af8d61483110d579",
+  "protected_sha256_before": {
+    "official_sample": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+    "official_triplets": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+    "deepseek_P0_responses": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+    "deepseek_oos100_responses": "4a3d273e2f9720af09423cf83b8c2a0215a738df8e22476267bd7aeceafb1709",
+    "deepseek_oos1865_front": "8724c64837e25bf3994e59a1ed57b1f867d9aafea4357cf623090299f86a438f",
+    "deepseek_oos1865_tail": "d6488e70e5c2de7e1f9a8ac4bee3e2c7f501289af9f33134a50ef7879536d0a5",
+    "leftover_sample_1865": "27d1c32421082f23c69e7e1ee3facbaad6d3240bc081e1091ab264a863c9ec08",
+    "leftover_triplets_1865": "18c3cc5b07e74befe9b0be4c0462749c4d77d95307f2680ae2901f2507310a0a",
+    "combined_1965_worktree": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+    "combined_1965_tmp": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+    "gemini_front_responses": "ba4cd31e34f88d96a9e9232415f096eda2ec3d498888ca01c1425834c8c26e32",
+    "gemini_tail_responses": "298d9a1ff96d1ac97432bc447a04adee5767b0b6c28f7975e431665e7684b2df"
+  },
+  "protected_meta_before": {
+    "official_sample": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/prepro/twin2k_500/sample.json",
+      "size": 15773,
+      "mtime_epoch": 1795067096.923621,
+      "mtime_cst": "2026-11-19 13:44:56 CST",
+      "sha256": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+      "expected_sha256": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+      "sha_match_expected": true
+    },
+    "official_triplets": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/evaluate/triplets.parquet",
+      "size": 15664,
+      "mtime_epoch": 1795067096.919062,
+      "mtime_cst": "2026-11-19 13:44:56 CST",
+      "sha256": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+      "expected_sha256": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+      "sha_match_expected": true
+    },
+    "deepseek_P0_responses": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0/twin2k_500/responses.jsonl",
+      "size": 2655968,
+      "mtime_epoch": 1795140623.2938168,
+      "mtime_cst": "2026-11-20 10:10:23 CST",
+      "sha256": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+      "expected_sha256": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+      "sha_match_expected": true
+    },
+    "deepseek_oos100_responses": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos100/twin2k_500/responses.jsonl",
+      "size": 2859123,
+      "mtime_epoch": 1795150792.6022947,
+      "mtime_cst": "2026-11-20 12:59:52 CST",
+      "sha256": "4a3d273e2f9720af09423cf83b8c2a0215a738df8e22476267bd7aeceafb1709",
+      "expected_sha256": "4a3d273e2f9720af09423cf83b8c2a0215a738df8e22476267bd7aeceafb1709",
+      "sha_match_expected": true
+    },
+    "deepseek_oos1865_front": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865/twin2k_500/responses.jsonl",
+      "size": 53189609,
+      "mtime_epoch": 1795189282.1850374,
+      "mtime_cst": "2026-11-20 23:41:22 CST",
+      "sha256": "8724c64837e25bf3994e59a1ed57b1f867d9aafea4357cf623090299f86a438f",
+      "expected_sha256": "8724c64837e25bf3994e59a1ed57b1f867d9aafea4357cf623090299f86a438f",
+      "sha_match_expected": true
+    },
+    "deepseek_oos1865_tail": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865-tail/twin2k_500/responses.jsonl",
+      "size": 53189861,
+      "mtime_epoch": 1795189298.0463932,
+      "mtime_cst": "2026-11-20 23:41:38 CST",
+      "sha256": "d6488e70e5c2de7e1f9a8ac4bee3e2c7f501289af9f33134a50ef7879536d0a5",
+      "expected_sha256": "d6488e70e5c2de7e1f9a8ac4bee3e2c7f501289af9f33134a50ef7879536d0a5",
+      "sha_match_expected": true
+    },
+    "leftover_sample_1865": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1865/sample_p0_oos1865.json",
+      "size": 22296,
+      "mtime_epoch": 1795154585.1593997,
+      "mtime_cst": "2026-11-20 14:03:05 CST",
+      "sha256": "27d1c32421082f23c69e7e1ee3facbaad6d3240bc081e1091ab264a863c9ec08",
+      "expected_sha256": "27d1c32421082f23c69e7e1ee3facbaad6d3240bc081e1091ab264a863c9ec08",
+      "sha_match_expected": true
+    },
+    "leftover_triplets_1865": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1865/triplets_p0_oos1865.parquet",
+      "size": 200474,
+      "mtime_epoch": 1795154585.1914947,
+      "mtime_cst": "2026-11-20 14:03:05 CST",
+      "sha256": "18c3cc5b07e74befe9b0be4c0462749c4d77d95307f2680ae2901f2507310a0a",
+      "expected_sha256": "18c3cc5b07e74befe9b0be4c0462749c4d77d95307f2680ae2901f2507310a0a",
+      "sha_match_expected": true
+    },
+    "combined_1965_worktree": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/p0-oos1965/responses.jsonl",
+      "size": 56048732,
+      "mtime_epoch": 1795192213.6262493,
+      "mtime_cst": "2026-11-21 00:30:13 CST",
+      "sha256": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+      "expected_sha256": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+      "sha_match_expected": true
+    },
+    "combined_1965_tmp": {
+      "path": "/tmp/p0-oos1965/responses.jsonl",
+      "size": 56048732,
+      "mtime_epoch": 1795192213.5449808,
+      "mtime_cst": "2026-11-21 00:30:13 CST",
+      "sha256": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+      "expected_sha256": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+      "sha_match_expected": true
+    },
+    "gemini_front_responses": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/gemini-3.8-flash__dual-path-P0/twin2k_500/responses.jsonl",
+      "size": 2804112,
+      "mtime_epoch": 1795194963.563481,
+      "mtime_cst": "2026-11-21 01:16:03 CST",
+      "sha256": "ba4cd31e34f88d96a9e9232415f096eda2ec3d498888ca01c1425834c8c26e32"
+    },
+    "gemini_tail_responses": {
+      "path": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/gemini-3.8-flash__dual-path-P0-tail/twin2k_500/responses.jsonl",
+      "size": 2805551,
+      "mtime_epoch": 1795194935.641291,
+      "mtime_cst": "2026-11-21 01:15:35 CST",
+      "sha256": "298d9a1ff96d1ac97432bc447a04adee5767b0b6c28f7975e431665e7684b2df"
+    }
+  },
+  "self_check": {
+    "deepseek_insample93_purchase": {
+      "ok": true,
+      "mismatches": [],
+      "n_checked": 49
+    },
+    "deepseek_insample93_six_wave4": {
+      "ok": true,
+      "mismatches": [],
+      "exact": {
+        "matched_mean_tvd": {
+          "got": 0.060215053763440864,
+          "expected": 0.060215053763440864,
+          "ok": true
+        },
+        "matched_mean_top1_acc": {
+          "got": 0.975,
+          "expected": 0.975,
+          "ok": true
+        },
+        "individual_accuracy_micro": {
+          "got": 0.624731182795699,
+          "expected": 0.624731182795699,
+          "ok": true
+        },
+        "individual_accuracy_macro": {
+          "got": 0.624731182795699,
+          "expected": 0.624731182795699,
+          "ok": true
+        },
+        "cross_person_pearson": {
+          "got": 0.20098589463437777,
+          "expected": 0.20098589463437777,
+          "ok": true
+        },
+        "cross_person_spearman": {
+          "got": 0.20063581991702892,
+          "expected": 0.20063581991702892,
+          "ok": true
+        },
+        "glass_delta": {
+          "got": 0.1247245106494457,
+          "expected": 0.1247245106494457,
+          "ok": true
+        },
+        "sd_ratio": {
+          "got": 0.5879226965599957,
+          "expected": 0.5879226965599957,
+          "ok": true
+        },
+        "n_complete_subjects": {
+          "got": 93,
+          "expected": 93,
+          "ok": true
+        },
+        "n_incomplete_subjects": {
+          "got": 0,
+          "expected": 0,
+          "ok": true
+        },
+        "n_scorable_pairs": {
+          "got": 3720,
+          "expected": 3720,
+          "ok": true
+        },
+        "n_correct_pairs": {
+          "got": 2324,
+          "expected": 2324,
+          "ok": true
+        },
+        "n_unmapped_model": {
+          "got": 0,
+          "expected": 0,
+          "ok": true
+        },
+        "n_parse_error_pairs": {
+          "got": 0,
+          "expected": 0,
+          "ok": true
+        },
+        "n_items_tvd": {
+          "got": 40,
+          "expected": 40,
+          "ok": true
+        },
+        "n_items_top1": {
+          "got": 40,
+          "expected": 40,
+          "ok": true
+        },
+        "mapped_from_buy": {
+          "got": true,
+          "expected": true,
+          "ok": true
+        }
+      },
+      "rounded": {
+        "individual_accuracy_micro": {
+          "got": 0.624731182795699,
+          "rounded": 0.6247,
+          "expected": 0.6247,
+          "ok": true
+        },
+        "cross_person_pearson": {
+          "got": 0.20098589463437777,
+          "rounded": 0.201,
+          "expected": 0.201,
+          "ok": true
+        },
+        "matched_mean_tvd": {
+          "got": 0.060215053763440864,
+          "rounded": 0.0602,
+          "expected": 0.0602,
+          "ok": true
+        },
+        "matched_mean_top1_acc": {
+          "got": 0.975,
+          "rounded": 0.975,
+          "expected": 0.975,
+          "ok": true
+        },
+        "glass_delta": {
+          "got": 0.1247245106494457,
+          "rounded": 0.125,
+          "expected": 0.125,
+          "ok": true
+        },
+        "sd_ratio": {
+          "got": 0.5879226965599957,
+          "rounded": 0.588,
+          "expected": 0.588,
+          "ok": true
+        }
+      },
+      "published_source": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual-path-P0-oos100-reports/dual_path_p0_oos100_six_metrics.json"
+    },
+    "oos100_optional": {
+      "ok": true,
+      "checked": "official P0-oos100 purchase-rate core + wave4 six metrics reproduced exactly"
+    },
+    "oos100_optional_error": null,
+    "deepseek_inventory": {
+      "n_rows": 3720,
+      "n_subjects": 93,
+      "unique_subject_ids_sorted_first10": [
+        "26",
+        "75",
+        "78",
+        "114",
+        "172",
+        "209",
+        "215",
+        "233",
+        "236",
+        "285"
+      ],
+      "unique_subject_ids_sorted_last10": [
+        "1976",
+        "1985",
+        "1990",
+        "1995",
+        "2007",
+        "2013",
+        "2016",
+        "2043",
+        "2054",
+        "2055"
+      ],
+      "n_parse_error": 0,
+      "n_buy_mapped": 3720,
+      "n_unmapped_buy": 0,
+      "parse_rate": 1.0,
+      "questions_per_person_values": [
+        40
+      ],
+      "unique_question_ids_per_person_values": [
+        40
+      ],
+      "all_40_questions": true
+    }
+  },
+  "output_dir_worktree": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/tmp-request-example/dual-path-P0-gemini-3.8-flash-reports",
+  "output_dir_tmp": "/tmp/dual-path-P0-gemini-3.8-flash-reports",
+  "protected_sha256_after": {
+    "official_sample": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+    "official_triplets": "a175daab268d7c442e55e97725aa794f1dd85e470325ea16f16e9aba559c0061",
+    "deepseek_P0_responses": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+    "deepseek_oos100_responses": "4a3d273e2f9720af09423cf83b8c2a0215a738df8e22476267bd7aeceafb1709",
+    "deepseek_oos1865_front": "8724c64837e25bf3994e59a1ed57b1f867d9aafea4357cf623090299f86a438f",
+    "deepseek_oos1865_tail": "d6488e70e5c2de7e1f9a8ac4bee3e2c7f501289af9f33134a50ef7879536d0a5",
+    "leftover_sample_1865": "27d1c32421082f23c69e7e1ee3facbaad6d3240bc081e1091ab264a863c9ec08",
+    "leftover_triplets_1865": "18c3cc5b07e74befe9b0be4c0462749c4d77d95307f2680ae2901f2507310a0a",
+    "combined_1965_worktree": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+    "combined_1965_tmp": "dc03cef633d1889a317f69edfba5416a0341066a9525902a29609a879426c86c",
+    "gemini_front_responses": "ba4cd31e34f88d96a9e9232415f096eda2ec3d498888ca01c1425834c8c26e32",
+    "gemini_tail_responses": "298d9a1ff96d1ac97432bc447a04adee5767b0b6c28f7975e431665e7684b2df"
+  },
+  "protected_unchanged": true
+}

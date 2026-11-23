@@ -1,0 +1,13 @@
+{
+  "arm": "dual-path-table-P0-oos1965",
+  "dataset": "twin2k_500",
+  "model": "deepseek-flash",
+  "n_questions": 78600,
+  "n_subjects": 1965,
+  "skill_version": "P0",
+  "sources": [
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos100/twin2k_500/responses.jsonl",
+    "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-P0-oos1865/twin2k_500/responses.jsonl"
+  ],
+  "note": "Concatenation of official P0-oos100 and official P0-oos1865 front responses. Written to a new directory only."
+}
